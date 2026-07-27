@@ -2,5 +2,5 @@
 
 The Rust PID 1 for vibeOS.
 
-The boot-spine version mounts devtmpfs, procfs, and sysfs, reports readiness on
-the serial console, and waits for signals.
+It mounts devtmpfs, procfs, and sysfs, then launches and supervises `vibe-sh`
+on the serial console.
