@@ -1,0 +1,18 @@
+[package]
+name = "vibe-init"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MIT"
+description = "The vibeOS init process"
+repository = "https://github.com/vibedOS/vibe-init"
+
+[dependencies]
+vibe-rt = { git = "https://github.com/vibedOS/vibe-rt", rev = "5a40e66616666b311a106fb91c64583a667b411f" }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+strip = "symbols"
