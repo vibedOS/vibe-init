@@ -76,12 +76,15 @@ fn mount_filesystem(source: &'static [u8], target: &'static [u8], filesystem: &'
     let target = c_string(target);
     let filesystem = c_string(filesystem);
 
-    if let Err(error) = mount(Some(source), target, filesystem, 0, None) {
-        eprintln!(
-            "vibe-init: failed to mount {}: errno {}",
-            target.to_str().unwrap_or("<invalid>"),
-            error.0
-        );
+    match mount(Some(source), target, filesystem, 0, None) {
+        Ok(()) | Err(vibe_rt::Errno(16)) => {}
+        Err(error) => {
+            eprintln!(
+                "vibe-init: failed to mount {}: errno {}",
+                target.to_str().unwrap_or("<invalid>"),
+                error.0
+            );
+        }
     }
 }
 
