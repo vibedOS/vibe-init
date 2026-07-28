@@ -7,7 +7,7 @@
 1. Mount `devtmpfs` at `/dev`.
 2. Mount `proc` at `/proc`.
 3. Mount `sysfs` at `/sys`.
-4. Mount the ext4 `/dev/vda` volume at `/var/www`.
+4. Mount the ext4 `/dev/vdb` volume at `/var/www`.
 5. Start `/bin/vibe-sh`.
 6. Start `/sbin/vibe-httpd`.
 7. Reap children and restart either service when it exits.
