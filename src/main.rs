@@ -15,6 +15,7 @@ fn main(_args: Args<'_>, _env: Env<'_>) -> i32 {
     mount_filesystem(b"devtmpfs\0", b"/dev\0", b"devtmpfs\0");
     mount_filesystem(b"proc\0", b"/proc\0", b"proc\0");
     mount_filesystem(b"sysfs\0", b"/sys\0", b"sysfs\0");
+    mount_filesystem(b"/dev/vda\0", b"/var/www\0", b"ext4\0");
     vibe_rt::println!("vibeOS ready");
 
     let mut shell = None;
